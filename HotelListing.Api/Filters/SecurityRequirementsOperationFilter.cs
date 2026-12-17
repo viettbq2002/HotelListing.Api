@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace HotelListing.Api.Filters;
@@ -15,8 +15,9 @@ public class SecurityRequirementsOperationFilter : IOperationFilter
 
         if (authAttributes?.Any() == true)
         {
-            operation.Responses.TryAdd("401", new OpenApiResponse { Description = "Unauthorized" });
-            operation.Responses.TryAdd("403", new OpenApiResponse { Description = "Forbidden" });
+            var responses = operation.Responses ??= new OpenApiResponses();
+            responses.TryAdd("401", new OpenApiResponse { Description = "Unauthorized" });
+            responses.TryAdd("403", new OpenApiResponse { Description = "Forbidden" });
 
             var securityRequirements = new List<OpenApiSecurityRequirement>();
 
@@ -27,15 +28,8 @@ public class SecurityRequirementsOperationFilter : IOperationFilter
                 securityRequirements.Add(new OpenApiSecurityRequirement
                 {
                     {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "ApiKey"
-                            }
-                        },
-                        Array.Empty<string>()
+                        new OpenApiSecuritySchemeReference("ApiKey", null, null),
+                        []
                     }
                 });
             }
@@ -47,15 +41,8 @@ public class SecurityRequirementsOperationFilter : IOperationFilter
                 securityRequirements.Add(new OpenApiSecurityRequirement
                 {
                     {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Basic"
-                            }
-                        },
-                        Array.Empty<string>()
+                        new OpenApiSecuritySchemeReference("Basic", null, null),
+                        []
                     }
                 });
             }

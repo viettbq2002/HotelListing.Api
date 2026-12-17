@@ -49,18 +49,18 @@ try
     );
 
     // Add services to the IoC container.
-    var connectionString = builder.Configuration.GetConnectionString("HotelListingDbConnectionString");
+    var connectionString = builder.Configuration.GetConnectionString("HotelListingDbConnectionString")
+        ?? throw new InvalidOperationException("Connection string 'HotelListingDbConnectionString' is not configured.");
 
     builder.Services.AddDbContextPool<HotelListingDbContext>(options =>
     {
-        options.UseSqlServer(connectionString, sqlOptions =>
+        options.UseNpgsql(connectionString, postgresOptions =>
         {
-            sqlOptions.CommandTimeout(30);
-            sqlOptions.EnableRetryOnFailure(
+            postgresOptions.CommandTimeout(30);
+            postgresOptions.EnableRetryOnFailure(
                 maxRetryCount: 3,
                 maxRetryDelay: TimeSpan.FromSeconds(5),
-                errorNumbersToAdd: null
-            );
+                errorCodesToAdd: null);
         });
 
         if (builder.Environment.IsDevelopment())
@@ -343,6 +343,14 @@ try
 
     var app = builder.Build();
 
+    await using (var scope = app.Services.CreateAsyncScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<HotelListingDbContext>();
+        Log.Information("Applying pending PostgreSQL migrations");
+        await dbContext.Database.MigrateAsync();
+        Log.Information("PostgreSQL migrations applied");
+    }
+
     app.UseExceptionHandler();
 
     app.UseSerilogRequestLogging(options =>
@@ -454,9 +462,14 @@ try
     app.Run();
 
 }
+catch (HostAbortedException)
+{
+    throw;
+}
 catch (Exception ex)
 {
     Log.Fatal(ex, "Application terminated unexpectedly");
+    throw;
 }
 finally
 {
