@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
+    <ContainerRepository>hotel-listing-api</ContainerRepository>
+    <ContainerImageTag>latest</ContainerImageTag>
     <UserSecretsId>65846271-755c-495b-8847-fed5c3b6760e</UserSecretsId>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<NoWarn>$(NoWarn);1591</NoWarn>
@@ -41,5 +44,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HotelListing.Api.Application\HotelListing.Api.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ContainerPort Include="8080" />
   </ItemGroup>
 </Project>
