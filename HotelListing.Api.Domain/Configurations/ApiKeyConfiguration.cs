@@ -13,7 +13,7 @@ public class ApiKeyConfiguration : IEntityTypeConfiguration<ApiKey>
             {
                 Id = 1,
                 AppName = "app",
-                CreatedAtUtc = new DateTime(2025, 01, 01),
+                CreatedAtUtc = new DateTimeOffset(2025, 01, 01, 0, 0, 0, TimeSpan.Zero),
                 Key = "dXNlcjFAbG9jYWxob3N0LmNvbTpQQHNzrbd29yZDE="
 
             }

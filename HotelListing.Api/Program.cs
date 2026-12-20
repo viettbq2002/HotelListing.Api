@@ -137,16 +137,6 @@ try
             Type = SecuritySchemeType.ApiKey
         });
 
-        // Basic Authentication
-        options.AddSecurityDefinition("Basic", new OpenApiSecurityScheme
-        {
-            Description = "Basic authentication using the Authorization header.",
-            Name = "Authorization",
-            In = ParameterLocation.Header,
-            Type = SecuritySchemeType.Http,
-            Scheme = "basic"
-        });
-
         // Recommended: apply security per operation using your operation filter.
         // Do NOT also add a global security requirement unless every endpoint requires auth.
         options.OperationFilter<HotelListing.Api.Filters.SecurityRequirementsOperationFilter>();
@@ -162,10 +152,11 @@ try
 
     var app = builder.Build();
 
-    await using (var scope = app.Services.CreateAsyncScope())
+    if (app.Environment.IsDevelopment())
     {
+        await using var scope = app.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<HotelListingDbContext>();
-        Log.Information("Applying pending PostgreSQL migrations");
+        Log.Information("Applying pending PostgreSQL migrations in Development");
         await dbContext.Database.MigrateAsync();
         Log.Information("PostgreSQL migrations applied");
     }

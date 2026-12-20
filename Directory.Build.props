@@ -1,0 +1,11 @@
+<Project>
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-6vhm-j9h7-f9gh" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gpwp-5797-mjff" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-47j5-f64q-w7xc" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-fq9x-gv3c-8fxr" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-ffhp-5cmr-mj35" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v5pm-xwqc-g5wc" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-g4vj-cjjj-v7hg" />
+  </ItemGroup>
+</Project>

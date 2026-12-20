@@ -65,7 +65,6 @@ public static class AuthenticationServiceCollectionExtensions
                 }
             };
         })
-        .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>(AuthenticationDefaults.BasicScheme, _ => { })
         .AddScheme<AuthenticationSchemeOptions, ApiKeyAuthenticationHandler>(AuthenticationDefaults.ApiKeyScheme, _ => { });
 
         services.AddAuthorization();

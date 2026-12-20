@@ -58,7 +58,7 @@ namespace HotelListing.Api.Domain.Migrations
                         {
                             Id = 1,
                             AppName = "app",
-                            CreatedAtUtc = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 7, 0, 0, 0)),
+                            CreatedAtUtc = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Key = "dXNlcjFAbG9jYWxob3N0LmNvbTpQQHNzrbd29yZDE="
                         });
                 });
@@ -353,21 +353,21 @@ namespace HotelListing.Api.Domain.Migrations
                         new
                         {
                             Id = "c78e8f15-6a6c-4c8a-b5d1-98394b071953",
-                            ConcurrencyStamp = "ddf508f6-a3d2-4327-8c5d-0ddc86845cdb",
+                            ConcurrencyStamp = "16d80d12-0f79-40d0-983d-e6e852d37f17",
                             Name = "Administrator",
                             NormalizedName = "ADMINISTRATOR"
                         },
                         new
                         {
                             Id = "36aac992-72ff-4527-9008-52e7c145ca39",
-                            ConcurrencyStamp = "42da0ab5-bd78-4eff-b775-468a6e327ef6",
+                            ConcurrencyStamp = "db9974d4-0b5b-4ce0-95c1-3a4cb8208b39",
                             Name = "User",
                             NormalizedName = "USER"
                         },
                         new
                         {
                             Id = "36aac992-4c8a-4527-9008-98394b071953",
-                            ConcurrencyStamp = "f938fff1-a853-4c51-a1d8-73e0e45072da",
+                            ConcurrencyStamp = "d89ce789-c21f-45a2-a695-136e516c876a",
                             Name = "Hotel Admin",
                             NormalizedName = "HOTEL ADMIN"
                         });

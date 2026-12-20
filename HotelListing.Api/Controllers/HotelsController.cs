@@ -10,7 +10,6 @@ namespace HotelListing.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class HotelsController(IHotelsService hotelsService) : BaseApiController
 {
     // GET: api/Hotels

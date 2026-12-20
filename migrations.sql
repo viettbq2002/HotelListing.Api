@@ -394,3 +394,46 @@ BEGIN
 END $EF$;
 COMMIT;
 
+START TRANSACTION;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261220152014_MakeSeedDataDeterministic') THEN
+    UPDATE "ApiKeys" SET "CreatedAtUtc" = TIMESTAMPTZ '2025-01-01T00:00:00+00:00'
+    WHERE "Id" = 1;
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261220152014_MakeSeedDataDeterministic') THEN
+    UPDATE "AspNetRoles" SET "ConcurrencyStamp" = 'd89ce789-c21f-45a2-a695-136e516c876a'
+    WHERE "Id" = '36aac992-4c8a-4527-9008-98394b071953';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261220152014_MakeSeedDataDeterministic') THEN
+    UPDATE "AspNetRoles" SET "ConcurrencyStamp" = 'db9974d4-0b5b-4ce0-95c1-3a4cb8208b39'
+    WHERE "Id" = '36aac992-72ff-4527-9008-52e7c145ca39';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261220152014_MakeSeedDataDeterministic') THEN
+    UPDATE "AspNetRoles" SET "ConcurrencyStamp" = '16d80d12-0f79-40d0-983d-e6e852d37f17'
+    WHERE "Id" = 'c78e8f15-6a6c-4c8a-b5d1-98394b071953';
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261220152014_MakeSeedDataDeterministic') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261220152014_MakeSeedDataDeterministic', '10.0.7');
+    END IF;
+END $EF$;
+COMMIT;
+
