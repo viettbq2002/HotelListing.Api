@@ -7,6 +7,8 @@
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerRepository>hotel-listing-api</ContainerRepository>
     <ContainerImageTag>latest</ContainerImageTag>
+    <PublishProfile>DefaultContainer</PublishProfile>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
     <UserSecretsId>65846271-755c-495b-8847-fed5c3b6760e</UserSecretsId>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<NoWarn>$(NoWarn);1591</NoWarn>
